@@ -1,0 +1,30 @@
+import {useState} from "react";
+import {deposit, withdraw} from "../features/account/balanceSlice.ts";
+import {useAppDispatch} from "../app/hooks.ts";
+
+const Operation = () => {
+    const [sum, setSum] = useState(0);
+    const dispatch = useAppDispatch();
+
+
+
+    return (
+        <>
+            <div>
+                <button className={' text-white duration-700 hover:border-b hover:text-amber-400 mr-10'}
+                        onClick={() => dispatch(withdraw(sum))}>Withdraw
+                </button>
+                <input
+                    className=" pr-10 pl-10 border-r-4 text-center border-b text-white no-spinner border-2 border-amber-950"
+                    type="number"
+                    onChange={e => setSum(+e.target.value)}
+                    value={sum}/>
+                <button className={'ml-10 text-white duration-700 hover:border-b hover:text-amber-400'}
+                        onClick={() => dispatch(deposit(sum))}>Deposit
+                </button>
+            </div>
+        </>
+
+    )
+}
+export default Operation

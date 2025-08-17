@@ -1,0 +1,33 @@
+import {useEffect} from "react";
+import {fetchQuote} from "../features/api/queteAction.ts";
+import type {RootState} from "../app/store.ts";
+import {useAppDispatch, useAppSelector} from "../app/hooks.ts";
+
+const Balance = () => {
+    const balance = useAppSelector<RootState, number>(store  => store.balance);
+    const quote = useAppSelector<RootState, string>(store => store.quote);
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+
+        const interval = setInterval(() => {
+            dispatch(fetchQuote());
+        }, 5000)
+
+        return () => clearInterval(interval)
+
+    },[] )
+
+
+    return (
+        <div className="text-center text-uppercase">
+            <h1 className={'text-[gold] font-bold text-8xl'}>Iron Bank of Braavos</h1>
+            <p className={'text-white text-2xl p-10 h-50 w-10em'}>{quote}</p>
+            <h2
+                style={{backgroundColor: 'rgba(0, 0, 0, 0.5) ' , borderRadius: '25px' }}
+                className={'text-[firebrick] text-5xl p-5 m-5'}>Balance = {balance}</h2>
+        </div>
+    )
+}
+
+export default Balance
